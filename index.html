@@ -2176,6 +2176,104 @@
         }
         .seasonal-card-price .num { font-size: clamp(2rem, 3.6vw, 2.6rem); }
       }
+
+      /* ── Limited menu mosaic (3-tile) ── */
+      .limited-mosaic {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        grid-template-rows: repeat(2, minmax(260px, 1fr));
+        gap: 4px;
+        margin-top: 48px;
+      }
+      .limited-mosaic-item {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+      }
+      .limited-mosaic-item.is-visible { opacity: 1; transform: translateY(0); }
+      .limited-mosaic-item--main { grid-row: 1 / 3; }
+      .limited-mosaic-photo {
+        position: absolute;
+        inset: 0;
+      }
+      .limited-mosaic-photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.98) saturate(1.08) contrast(1.04);
+        transition: transform 0.9s cubic-bezier(0.22,1,0.36,1), filter 0.9s ease;
+      }
+      .limited-mosaic-item:hover .limited-mosaic-photo img { transform: scale(1.05); filter: brightness(1) saturate(1.1) contrast(1.04); }
+      .limited-mosaic-caption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 20px 24px 24px;
+        pointer-events: none;
+      }
+      .limited-mosaic-kicker {
+        display: inline-block;
+        width: fit-content;
+        margin-bottom: 8px;
+        color: var(--accent);
+        font-family: var(--font-body);
+        font-size: 0.64rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.9);
+      }
+      .limited-mosaic-title {
+        font-family: 'Zen Old Mincho', serif;
+        font-weight: 700;
+        font-size: clamp(0.88rem, 1.5vw, 1.05rem);
+        line-height: 1.4;
+        color: var(--text);
+        margin: 0 0 6px;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.9);
+      }
+      .limited-mosaic-item--main .limited-mosaic-title { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+      .limited-mosaic-sub {
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        color: rgba(239,226,210,0.85);
+        margin: 0 0 10px;
+        text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+      }
+      .limited-mosaic-price {
+        font-family: 'Shippori Mincho', serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--text);
+        text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.9);
+      }
+      .limited-mosaic-price span {
+        margin-left: 6px;
+        font-family: var(--font-body);
+        font-size: 0.68rem;
+        color: rgba(239,226,210,0.8);
+      }
+      .limited-mosaic-note {
+        margin-top: 20px;
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: rgba(239,226,210,0.45);
+      }
+      @media (max-width: 640px) {
+        .limited-mosaic {
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+        }
+        .limited-mosaic-item { height: 280px; }
+        .limited-mosaic-item--main { grid-row: auto; height: 320px; }
+      }
+
       /* Lunch set teaser cards (Aパスタ/Bパスタ/サンド) */
       .lunch-set-period {
         margin: 40px 0 0;
@@ -3839,22 +3937,37 @@
       <!-- SEASONAL / LIMITED TIME MENU -->
       <section class="seasonal-section section-shell" id="seasonal-menu">
         <div>
-          <span class="limited-kicker">Limited Time Menu</span>
+          <span class="limited-kicker">Winter Limited Menu</span>
           <h2 class="limited-heading">期間限定メニュー</h2>
         </div>
-        <article class="seasonal-card anim-up">
-          <div class="seasonal-photos">
-            <div class="seasonal-photo"><img src="./tiramisu-latte-hot.jpg" alt="ティラミスラテ（HOT）" loading="lazy" decoding="async" /></div>
-            <div class="seasonal-photo"><img src="./tiramisu-latte-iced.jpg" alt="ティラミスラテ（ICED）" loading="lazy" decoding="async" /></div>
+        <div class="limited-mosaic">
+          <div class="limited-mosaic-item limited-mosaic-item--main anim-up">
+            <div class="limited-mosaic-photo"><img src="./tiramisu-latte-hot.jpg" alt="ティラミスラテ" loading="lazy" decoding="async" /></div>
+            <div class="limited-mosaic-caption">
+              <span class="limited-mosaic-kicker">Tiramisu Latte</span>
+              <h3 class="limited-mosaic-title">ティラミスラテ</h3>
+              <p class="limited-mosaic-sub">HOT・ICED</p>
+              <p class="limited-mosaic-price">¥950<span>（税込）</span></p>
+            </div>
           </div>
-          <div class="seasonal-card-body">
-            <p class="seasonal-card-title-en">Tiramisu Latte</p>
-            <h3 class="seasonal-card-title">ティラミスラテ</h3>
-            <p class="seasonal-card-subtitle">HOT・ICED</p>
-            <p class="seasonal-card-price"><span class="num">¥950</span><span class="unit">（税込）</span></p>
-            <p class="seasonal-card-desc">芳醇なコーヒーにビターなココアパウダーを重ねた、ティラミスのような味わいのラテ。</p>
+          <div class="limited-mosaic-item anim-up">
+            <div class="limited-mosaic-photo"><img src="./IMG_1225.JPG" alt="白身魚とサルサのトマト煮込み" loading="lazy" decoding="async" /></div>
+            <div class="limited-mosaic-caption">
+              <span class="limited-mosaic-kicker">冬季限定</span>
+              <h3 class="limited-mosaic-title">白身魚とサルサの<br />トマト煮込み</h3>
+              <p class="limited-mosaic-price">¥1,600<span>（単品・税込）</span></p>
+            </div>
           </div>
-        </article>
+          <div class="limited-mosaic-item anim-up">
+            <div class="limited-mosaic-photo"><img src="./IMG_1226.JPG" alt="３種のチーズの贅沢ドリア" loading="lazy" decoding="async" /></div>
+            <div class="limited-mosaic-caption">
+              <span class="limited-mosaic-kicker">冬季限定</span>
+              <h3 class="limited-mosaic-title">３種のチーズの<br />贅沢ドリア</h3>
+              <p class="limited-mosaic-price">¥1,600<span>（単品・税込）</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="limited-mosaic-note">冬季限定の2品はドリンクセット ¥2,000（税込）でもご注文いただけます。　期間：12月1日〜2月末まで</p>
       </section>
 
       <!-- Limited Menu Modal -->
@@ -5154,6 +5267,13 @@
             name: function() { return el.querySelector('img').alt; },
           };
         });
+        const limitedMosaicItems = Array.from(document.querySelectorAll('.limited-mosaic-photo')).map(function(el) {
+          return {
+            trigger: el,
+            img: el.querySelector('img'),
+            name: function() { return el.querySelector('img').alt; },
+          };
+        });
 
         let activeList = popularItems;
         let current = 0;
@@ -5180,6 +5300,9 @@
         });
         seasonalItems.forEach(function(entry, i) {
           if (entry.trigger) entry.trigger.addEventListener('click', function() { show(seasonalItems, i); });
+        });
+        limitedMosaicItems.forEach(function(entry, i) {
+          if (entry.trigger) entry.trigger.addEventListener('click', function() { show(limitedMosaicItems, i); });
         });
 
         lightbox.querySelector('.menu-lightbox-backdrop').addEventListener('click', close);
