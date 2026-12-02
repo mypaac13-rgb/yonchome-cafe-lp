@@ -1046,6 +1046,7 @@
         color: rgba(42, 26, 10, 0.6);
         letter-spacing: 0.08em;
       }
+      .filming-list-more-item { display: none; }
 
       .filming-cta {
         margin-top: 44px;
@@ -1066,6 +1067,34 @@
       @media (max-width: 720px) {
         .filming-item { gap: 16px; }
         .filming-cat { display: none; }
+
+        /* "etc." credits: collapsed by default, tap MORE to view */
+        .filming-list-extra { display: none; }
+        .filming-list-sub.is-expanded .filming-list-extra { display: inline-block; }
+        .filming-list-etc { display: none; }
+        .filming-list-more-item { display: inline-block; }
+        .filming-list-more {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 14px;
+          border: 1px solid rgba(42, 26, 10, 0.25);
+          border-radius: 999px;
+          background: transparent;
+          font-family: 'Shippori Mincho', serif;
+          font-size: 0.85rem;
+          color: rgba(42, 26, 10, 0.75);
+          letter-spacing: 0.06em;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .filming-list-more-icon {
+          display: inline-block;
+          transition: transform 0.25s ease;
+        }
+        .filming-list-sub.is-expanded .filming-list-more-icon {
+          transform: rotate(180deg);
+        }
       }
 
       /* ── L'Arc~en~Ciel ── */
@@ -3849,10 +3878,16 @@
           <li>３番テーブルの客</li>
           <li>緊急取調室</li>
           <li>歪んだ波紋</li>
-          <li>泳げニシキゴイ</li>
-          <li>有吉ゼミ</li>
-          <li>ごみ物語</li>
-          <li>etc.</li>
+          <li class="filming-list-extra">泳げニシキゴイ</li>
+          <li class="filming-list-extra">有吉ゼミ</li>
+          <li class="filming-list-extra">ごみ物語</li>
+          <li class="filming-list-etc">etc.</li>
+          <li class="filming-list-more-item">
+            <button class="filming-list-more" type="button" aria-expanded="false">
+              <span>MORE</span>
+              <span class="filming-list-more-icon" aria-hidden="true">&#9662;</span>
+            </button>
+          </li>
         </ul>
 
         <div class="filming-cta anim-up">
@@ -5644,6 +5679,17 @@
         if (!text || !toggle) return;
         toggle.addEventListener('click', function() {
           const isExpanded = text.classList.toggle('is-expanded');
+          toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        });
+      })();
+
+      // ── Mobile: filming "etc." credits MORE toggle ──
+      (function() {
+        const list = document.querySelector('.filming-list-sub');
+        const toggle = document.querySelector('.filming-list-more');
+        if (!list || !toggle) return;
+        toggle.addEventListener('click', function() {
+          const isExpanded = list.classList.toggle('is-expanded');
           toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
         });
       })();
