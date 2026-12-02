@@ -252,6 +252,18 @@ img {
   flex-shrink: 0;
 }
 
+.header-hours {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(239, 226, 210, 0.95);
+  white-space: nowrap;
+  pointer-events: none;
+  margin-left: auto;
+  margin-right: 24px;
+}
+
 .site-nav-links {
   display: flex;
   align-items: center;
@@ -1949,6 +1961,10 @@ img {
 }
 
 @media (max-width: 1080px) {
+  .header-hours {
+    display: none;
+  }
+
   .hero-copy {
     left: 50%;
     top: 50%;

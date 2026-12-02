@@ -1028,6 +1028,7 @@
         left: 0;
         color: var(--accent);
       }
+      .location-works-toggle { display: none; }
 
       .filming-list-sub {
         list-style: none;
@@ -1118,10 +1119,42 @@
         color: rgba(237, 224, 196, 0.78);
         margin: 0;
       }
+      .larc-toggle { display: none; }
       @media (max-width: 760px) {
         .larc-inner { flex-direction: column; gap: 40px; }
         .larc-photo { flex: none; width: 72%; margin: 0 auto; }
         .larc-text { text-align: center; }
+
+        /* Body text: collapsed by default, tap toggle to view */
+        .larc-body {
+          display: none;
+        }
+        .larc-text.is-expanded .larc-body {
+          display: block;
+          margin-top: 20px;
+        }
+        .larc-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 10px 18px;
+          border: 1px solid rgba(237, 224, 196, 0.35);
+          border-radius: 999px;
+          background: transparent;
+          font-family: 'Klee One', serif;
+          font-size: 0.85rem;
+          color: rgba(237, 224, 196, 0.85);
+          letter-spacing: 0.06em;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .larc-toggle-icon {
+          display: inline-block;
+          transition: transform 0.25s ease;
+        }
+        .larc-text.is-expanded .larc-toggle-icon {
+          transform: rotate(180deg);
+        }
       }
 
       /* ── Access ── */
@@ -2252,7 +2285,7 @@
         color: var(--text);
         text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 1px 4px rgba(0,0,0,0.9);
       }
-      .limited-mosaic-price span {
+      .limited-mosaic-price .price-unit {
         margin-left: 6px;
         font-family: var(--font-body);
         font-size: 0.68rem;
@@ -2921,6 +2954,15 @@
         display: flex;
         flex-direction: column;
       }
+      .mobile-drawer-hours {
+        padding: 16px 28px;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: rgba(239, 226, 210, 0.9);
+        border-bottom: 1px solid rgba(240, 216, 190, 0.08);
+      }
       .mobile-drawer-link {
         display: block;
         padding: 16px 28px;
@@ -3245,6 +3287,37 @@
           display: flex !important;
         }
 
+        /* Works list: collapsed by default, tap toggle to view */
+        .location-card-works {
+          display: none;
+        }
+        .location-card.is-expanded .location-card-works {
+          display: flex;
+        }
+        .location-works-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 16px;
+          padding: 10px 18px;
+          border: 1px solid rgba(42, 26, 10, 0.25);
+          border-radius: 999px;
+          background: transparent;
+          font-family: 'Shippori Mincho', serif;
+          font-size: 0.85rem;
+          color: rgba(42, 26, 10, 0.75);
+          letter-spacing: 0.06em;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .location-works-toggle-icon {
+          display: inline-block;
+          transition: transform 0.25s ease;
+        }
+        .location-card.is-expanded .location-works-toggle-icon {
+          transform: rotate(180deg);
+        }
+
         /* Mobile arrow nav */
         .location-mobile-nav {
           position: absolute;
@@ -3435,6 +3508,7 @@
       <a class="site-logo" href="#top" aria-label="YonchoMe Cafe">
         <img src="./loader-logo.png" alt="" />
       </a>
+      <div class="header-hours" data-i18n="headerHours">営業時間　平日 11:00-23:00／土日祝 11:30-23:00</div>
       <div class="header-right">
         <div class="header-divider"></div>
         <nav class="site-nav" aria-label="Main navigation">
@@ -3491,6 +3565,7 @@
     <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
       <button class="mobile-drawer-close" id="mobile-drawer-close-btn" type="button" aria-label="メニューを閉じる">&times;</button>
       <nav class="mobile-drawer-nav">
+        <div class="mobile-drawer-hours" data-i18n="headerHours">営業時間　平日 11:00-23:00／土日祝 11:30-23:00</div>
         <a class="mobile-drawer-link" href="#message" data-drawer-close data-i18n="mnavAbout">コンセプト</a>
         <a class="mobile-drawer-link" href="#history" data-drawer-close data-i18n="mnavHistory">沿革</a>
         <a class="mobile-drawer-link" href="#filming" data-drawer-close data-i18n="mnavFilming">ロケ地</a>
@@ -3706,6 +3781,10 @@
 
           <article class="location-card">
             <div class="location-card-photo"><img src="./new5卓.webp" alt="撮影スポット" loading="lazy" decoding="async" /></div>
+            <button class="location-works-toggle" type="button" aria-expanded="false">
+              <span class="location-works-toggle-label" data-i18n="filmingToggleLabel">出演作品を見る</span>
+              <span class="location-works-toggle-icon" aria-hidden="true">&#9662;</span>
+            </button>
             <ul class="location-card-works">
               <li>正直不動産２</li>
               <li>CRISIS 公安機動捜査隊特捜班　第５話</li>
@@ -3716,6 +3795,10 @@
 
           <article class="location-card">
             <div class="location-card-photo"><img src="./NEW6卓.webp" alt="撮影スポット" loading="lazy" decoding="async" /></div>
+            <button class="location-works-toggle" type="button" aria-expanded="false">
+              <span class="location-works-toggle-label" data-i18n="filmingToggleLabel">出演作品を見る</span>
+              <span class="location-works-toggle-icon" aria-hidden="true">&#9662;</span>
+            </button>
             <ul class="location-card-works">
               <li>テセウスの船<br><span style="font-size:0.82em;opacity:0.75;">TBS日曜劇場　第４話</span></li>
             </ul>
@@ -3723,6 +3806,10 @@
 
           <article class="location-card">
             <div class="location-card-photo"><img src="./spot-3.webp" alt="撮影スポット" loading="lazy" decoding="async" /></div>
+            <button class="location-works-toggle" type="button" aria-expanded="false">
+              <span class="location-works-toggle-label" data-i18n="filmingToggleLabel">出演作品を見る</span>
+              <span class="location-works-toggle-icon" aria-hidden="true">&#9662;</span>
+            </button>
             <ul class="location-card-works">
               <li>LIGHT HOUSE<br><span style="font-size:0.82em;opacity:0.75;">Netflix</span></li>
               <li>人事の人見<br><span style="font-size:0.82em;opacity:0.75;">フジテレビ</span></li>
@@ -3732,6 +3819,10 @@
 
           <article class="location-card">
             <div class="location-card-photo"><img src="./spot-4.webp" alt="撮影スポット" loading="lazy" decoding="async" /></div>
+            <button class="location-works-toggle" type="button" aria-expanded="false">
+              <span class="location-works-toggle-label" data-i18n="filmingToggleLabel">出演作品を見る</span>
+              <span class="location-works-toggle-icon" aria-hidden="true">&#9662;</span>
+            </button>
             <ul class="location-card-works">
               <li>笑うマトリョーシカ<br><span style="font-size:0.82em;opacity:0.75;">TBSテレビ</span></li>
               <li>罠の戦争<br><span style="font-size:0.82em;opacity:0.75;">フジテレビ</span></li>
@@ -3778,6 +3869,10 @@
           <div class="larc-text anim-up" style="transition-delay:0.15s;">
             <p class="larc-kicker" data-i18n="larcKicker">－ YonchoMe Cafeが題材の楽曲 －</p>
             <h2 class="larc-title">「The Fourth Avenue Cafe」</h2>
+            <button class="larc-toggle" type="button" aria-expanded="false">
+              <span class="larc-toggle-label" data-i18n="larcToggleLabel">詳しく見る</span>
+              <span class="larc-toggle-icon" aria-hidden="true">&#9662;</span>
+            </button>
             <p class="larc-body" data-i18n="larcBody">L'Arc〜en〜Ciel の「The Fourth Avenue Cafe」は<br>HYDEさんが、当店を思い浮かべながら<br>歌詞を書いたとされている曲です。<br>テレビアニメ『るろうに剣心 -明治剣客浪漫譚-』<br>のエンディングテーマに起用されました。</p>
           </div>
         </div>
@@ -3902,32 +3997,32 @@
             </div>
           </article>
         </div>
-        <p class="lunch-set-period">11/24（火）〜12/7（月）の週替わりパスタ・サンド</p>
+        <p class="lunch-set-period" data-menu-text-key="lunch-period">11/24（火）〜12/7（月）の週替わりパスタ・サンド</p>
         <div class="lunch-set-grid">
-          <article class="lunch-set-card" data-open-lunch="pastaA">
+          <article class="lunch-set-card" data-open-lunch="pastaA" data-menu-key="pasta-a">
             <div class="lunch-set-card-img"><img src="./lunch-pasta-a.jpg" alt="ボロネーゼ" loading="lazy"></div>
             <div class="lunch-set-card-body">
               <p class="lunch-set-card-kicker">Aパスタ<span class="lunch-set-card-badge">週替わり</span></p>
               <p class="lunch-set-card-name">ボロネーゼ</p>
-              <p class="lunch-set-card-price">平日ランチ ¥1,500（税込）</p>
+              <p class="lunch-set-card-price">平日ランチ <span class="price-num">¥1,500</span>（税込）</p>
               <button type="button" class="lunch-set-card-more">VIEW MORE <span aria-hidden="true">→</span></button>
             </div>
           </article>
-          <article class="lunch-set-card" data-open-lunch="pastaB">
+          <article class="lunch-set-card" data-open-lunch="pastaB" data-menu-key="pasta-b">
             <div class="lunch-set-card-img"><img src="./lunch-pasta-b.jpg" alt="ブロッコリーとベーコンのクリームパスタ" loading="lazy"></div>
             <div class="lunch-set-card-body">
               <p class="lunch-set-card-kicker">Bパスタ<span class="lunch-set-card-badge">週替わり</span></p>
               <p class="lunch-set-card-name">ブロッコリーとベーコンのクリームパスタ</p>
-              <p class="lunch-set-card-price">平日ランチ ¥1,500（税込）</p>
+              <p class="lunch-set-card-price">平日ランチ <span class="price-num">¥1,500</span>（税込）</p>
               <button type="button" class="lunch-set-card-more">VIEW MORE <span aria-hidden="true">→</span></button>
             </div>
           </article>
-          <article class="lunch-set-card" data-open-lunch="sand">
+          <article class="lunch-set-card" data-open-lunch="sand" data-menu-key="sand">
             <div class="lunch-set-card-img"><img src="./lunch-sand.jpg" alt="ベーコンエッグバーガー" loading="lazy"></div>
             <div class="lunch-set-card-body">
               <p class="lunch-set-card-kicker">サンド</p>
               <p class="lunch-set-card-name">ベーコンエッグバーガー</p>
-              <p class="lunch-set-card-price">平日ランチ ¥1,500（税込）</p>
+              <p class="lunch-set-card-price">平日ランチ <span class="price-num">¥1,500</span>（税込）</p>
               <button type="button" class="lunch-set-card-more">VIEW MORE <span aria-hidden="true">→</span></button>
             </div>
           </article>
@@ -3941,33 +4036,33 @@
           <h2 class="limited-heading">期間限定メニュー</h2>
         </div>
         <div class="limited-mosaic">
-          <div class="limited-mosaic-item limited-mosaic-item--main anim-up">
+          <div class="limited-mosaic-item limited-mosaic-item--main anim-up" data-menu-key="tiramisu-latte">
             <div class="limited-mosaic-photo"><img src="./tiramisu-latte-hot.jpg" alt="ティラミスラテ" loading="lazy" decoding="async" /></div>
             <div class="limited-mosaic-caption">
               <span class="limited-mosaic-kicker">Tiramisu Latte</span>
               <h3 class="limited-mosaic-title">ティラミスラテ</h3>
               <p class="limited-mosaic-sub">HOT・ICED</p>
-              <p class="limited-mosaic-price">¥950<span>（税込）</span></p>
+              <p class="limited-mosaic-price"><span class="price-num">¥950</span><span class="price-unit">（税込）</span></p>
             </div>
           </div>
-          <div class="limited-mosaic-item anim-up">
+          <div class="limited-mosaic-item anim-up" data-menu-key="fish-stew">
             <div class="limited-mosaic-photo"><img src="./IMG_1225.JPG" alt="白身魚とサルサのトマト煮込み" loading="lazy" decoding="async" /></div>
             <div class="limited-mosaic-caption">
               <span class="limited-mosaic-kicker">冬季限定</span>
               <h3 class="limited-mosaic-title">白身魚とサルサの<br />トマト煮込み</h3>
-              <p class="limited-mosaic-price">¥1,600<span>（単品・税込）</span></p>
+              <p class="limited-mosaic-price"><span class="price-num">¥1,600</span><span class="price-unit">（単品・税込）</span></p>
             </div>
           </div>
-          <div class="limited-mosaic-item anim-up">
+          <div class="limited-mosaic-item anim-up" data-menu-key="cheese-doria">
             <div class="limited-mosaic-photo"><img src="./IMG_1226.JPG" alt="３種のチーズの贅沢ドリア" loading="lazy" decoding="async" /></div>
             <div class="limited-mosaic-caption">
               <span class="limited-mosaic-kicker">冬季限定</span>
               <h3 class="limited-mosaic-title">３種のチーズの<br />贅沢ドリア</h3>
-              <p class="limited-mosaic-price">¥1,600<span>（単品・税込）</span></p>
+              <p class="limited-mosaic-price"><span class="price-num">¥1,600</span><span class="price-unit">（単品・税込）</span></p>
             </div>
           </div>
         </div>
-        <p class="limited-mosaic-note">冬季限定の2品はドリンクセット ¥2,000（税込）でもご注文いただけます。　期間：12月1日〜2月末まで</p>
+        <p class="limited-mosaic-note">冬季限定の2品はドリンクセット ¥2,000（税込）でもご注文いただけます。　<span class="period-text" data-menu-text-key="winter-period">期間：12月1日〜2月末まで</span></p>
       </section>
 
       <!-- Limited Menu Modal -->
@@ -4324,6 +4419,7 @@
       // Lunch set teaser cards → チキンオーバーライスと同じポップアップ形式で開く
       const LUNCH_SET_ITEMS = {
         pastaA: {
+          key: 'pasta-a',
           label: { ja: 'Aパスタ', en: 'Pasta A', zhcn: 'A意面', zhtw: 'A義大利麵', ko: 'A파스타', es: 'Pasta A' },
           title: { ja: 'ボロネーゼ', en: 'Bolognese', zhcn: '博洛尼亚肉酱意面', zhtw: '波隆那肉醬義大利麵', ko: '볼로네제', es: 'Boloñesa' },
           subtitle: 'Weekday Lunch',
@@ -4349,6 +4445,7 @@
           },
         },
         pastaB: {
+          key: 'pasta-b',
           label: { ja: 'Bパスタ', en: 'Pasta B', zhcn: 'B意面', zhtw: 'B義大利麵', ko: 'B파스타', es: 'Pasta B' },
           title: { ja: 'ブロッコリーとベーコンのクリームパスタ', en: 'Broccoli & Bacon Cream Pasta', zhcn: '西兰花培根奶油意面', zhtw: '花椰菜培根奶油義大利麵', ko: '브로콜리 베이컨 크림 파스타', es: 'Pasta cremosa de brócoli y bacon' },
           subtitle: 'Weekday Lunch',
@@ -4374,6 +4471,7 @@
           },
         },
         sand: {
+          key: 'sand',
           label: { ja: 'サンド', en: 'Sandwich', zhcn: '三明治', zhtw: '三明治', ko: '샌드위치', es: 'Sándwich' },
           title: { ja: 'ベーコンエッグバーガー', en: 'Bacon Egg Burger', zhcn: '培根蛋汉堡', zhtw: '培根蛋漢堡', ko: '베이컨 에그 버거', es: 'Hamburguesa de bacon y huevo' },
           subtitle: 'Weekday Lunch',
@@ -4661,6 +4759,7 @@
       // ────────────────────────────────────────────
       const LIMITED_MENUS = [
         {
+          key: 'chicken-over-rice',
           label: { ja: 'ランチ', en: 'Lunch', zhcn: '午餐', zhtw: '午餐', ko: '런치', es: 'Almuerzo' },
           title: { ja: 'チキンオーバーライス', en: 'Chicken Over Rice', zhcn: '鸡肉盖饭', zhtw: '雞肉蓋飯', ko: '치킨 오버 라이스', es: 'Chicken Over Rice' },
           subtitle: 'Grilled Chicken + Rice + Salad + Drink',
@@ -4773,6 +4872,108 @@
         document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
       })();
 
+      // ────────────────────────────────────────────
+      // ★ 価格・写真の自動反映（Googleスプレッドシート連携）★
+      // シートを作成したら、下の MENU_SHEET_ID にシートIDを入れてください
+      // （シートのURL https://docs.google.com/spreadsheets/d/【ここがID】/edit の【ここがID】部分）
+      // シートの共有設定は「リンクを知っている全員が閲覧可」にしてください
+      // 見出し行: key / price / image_url / text
+      //   - 料理（price・image_url を使用）: chicken-over-rice, tiramisu-latte, fish-stew,
+      //     cheese-doria, pasta-a, pasta-b, sand
+      //   - 期間表示（text を使用）: lunch-period, winter-period
+      // ────────────────────────────────────────────
+      const MENU_SHEET_ID = '';
+      (function () {
+        if (!MENU_SHEET_ID) return;
+
+        function parseCSV(text) {
+          const rows = [];
+          let row = [], field = '', inQuotes = false;
+          for (let i = 0; i < text.length; i++) {
+            const c = text[i];
+            if (inQuotes) {
+              if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQuotes = false; } }
+              else field += c;
+            } else if (c === '"') inQuotes = true;
+            else if (c === ',') { row.push(field); field = ''; }
+            else if (c === '\n' || c === '\r') {
+              if (c === '\r' && text[i + 1] === '\n') i++;
+              row.push(field); field = ''; rows.push(row); row = [];
+            } else field += c;
+          }
+          if (field.length || row.length) { row.push(field); rows.push(row); }
+          return rows.filter(function (r) { return r.length && r.some(function (c) { return c.trim() !== ''; }); });
+        }
+
+        fetch('https://docs.google.com/spreadsheets/d/' + MENU_SHEET_ID + '/export?format=csv&gid=0', { cache: 'no-store' })
+          .then(function (res) { return res.ok ? res.text() : null; })
+          .then(function (text) {
+            if (!text) return;
+            const rows = parseCSV(text);
+            if (!rows.length) return;
+            const header = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+            const keyIdx = header.indexOf('key');
+            const priceIdx = header.indexOf('price');
+            const imgIdx = header.indexOf('image_url');
+            const textIdx = header.indexOf('text');
+            if (keyIdx === -1) return;
+            const map = {};
+            rows.slice(1).forEach(function (r) {
+              const key = (r[keyIdx] || '').trim();
+              if (!key) return;
+              map[key] = {
+                price: (r[priceIdx] || '').trim(),
+                image: (r[imgIdx] || '').trim(),
+                text: textIdx === -1 ? '' : (r[textIdx] || '').trim(),
+              };
+            });
+
+            // ランチメニュー（LIMITED_MENUS）
+            var lunchChanged = false;
+            if (typeof LIMITED_MENUS !== 'undefined') {
+              LIMITED_MENUS.forEach(function (item) {
+                var row = item.key && map[item.key];
+                if (!row) return;
+                if (row.price) { item.price = row.price; lunchChanged = true; }
+                if (row.image) { item.image = row.image; item.modalImage = row.image; lunchChanged = true; }
+              });
+            }
+            if (lunchChanged && window._renderLimitedCards) window._renderLimitedCards();
+
+            // 週替わりランチ（LUNCH_SET_ITEMS、モーダル用データ）
+            if (typeof LUNCH_SET_ITEMS !== 'undefined') {
+              Object.keys(LUNCH_SET_ITEMS).forEach(function (k) {
+                var item = LUNCH_SET_ITEMS[k];
+                var row = item.key && map[item.key];
+                if (!row) return;
+                if (row.price) item.price = row.price;
+                if (row.image) { item.image = row.image; item.modalImage = row.image; }
+              });
+            }
+
+            // 写真・価格を直接差し替える静的カード（期間限定メニュー／週替わりランチ）
+            document.querySelectorAll('[data-menu-key]').forEach(function (el) {
+              var row = map[el.dataset.menuKey];
+              if (!row) return;
+              if (row.image) {
+                var img = el.querySelector('img');
+                if (img) img.src = row.image;
+              }
+              if (row.price) {
+                var priceNum = el.querySelector('.price-num');
+                if (priceNum) priceNum.textContent = row.price;
+              }
+            });
+
+            // 期間表示（週替わりランチの期間／期間限定メニューの期間）
+            document.querySelectorAll('[data-menu-text-key]').forEach(function (el) {
+              var row = map[el.dataset.menuTextKey];
+              if (row && row.text) el.textContent = row.text;
+            });
+          })
+          .catch(function () { /* シート取得失敗時はコード内の価格・写真をそのまま表示 */ });
+      })();
+
       // ── Language Switcher ──
       const T = {
         ja: {
@@ -4781,6 +4982,7 @@
           heroBannerPartyTitle: '貸し切りパーティー', heroBannerPartySub: '20名〜 ／ 3プランからご選択',
           heroBannerShootTitle: '撮影利用の案内', heroBannerShootSub: 'ロケ・写真撮影 ／ お気軽にご相談ください',
           heroLine1: '高円寺で40年。', heroLine2: '変わる時代と、変わらない居場所。', heroLine3: '人が集い、語り、繋がる。',
+          headerHours: '営業時間　平日 11:00-23:00／土日祝 11:30-23:00',
           heroAccess: '・高円寺駅徒歩1分<br>・貸切利用対応<br>・撮影利用対応',
           msgPull: '「人が集まり、心がほどける場所」',
           msgText1: 'YonchoMe Cafeは、ただ食事をするだけの場所ではありません。',
@@ -4796,7 +4998,9 @@
           ownerTheme: '「守るために変わる」',
           ownerBody: 'この場所が、長年皆さんに愛されてきたように、<br>これからも変わらない\u201c温かさ\u201dを大切にしながら<br>新しい価値や喜びを届けていきたいと思っております。',
           ownerSig: '代表\u3000石原徳幸',
+          filmingToggleLabel: '出演作品を見る',
           filmingCta: '撮影・ロケのご相談は<a href="tel:0353771726">お電話</a>または店頭にて承っております。',
+          larcToggleLabel: '詳しく見る',
           larcKicker: '－ YonchoMe Cafeが題材の楽曲 －',
           larcBody: 'L\'Arc〜en〜Ciel の「The Fourth Avenue Cafe」は<br>HYDEさんが、当店を思い浮かべながら<br>歌詞を書いたとされている曲です。<br>テレビアニメ『るろうに剣心 -明治剣客浪漫譚-』<br>のエンディングテーマに起用されました。',
           bdLead: '結婚式二次会、卒業・卒園のお祝い、誕生日会、歓送迎会など、<br>大切な日の場所として、ご利用いただいています。',
@@ -4850,6 +5054,7 @@
           heroBannerPartyTitle: 'Private Party', heroBannerPartySub: 'From 20 guests / 3 plans',
           heroBannerShootTitle: 'Photography & Filming', heroBannerShootSub: 'Location & photo shoots / Inquiries welcome',
           heroLine1: '40 Years in Koenji.', heroLine2: 'Times change. This place doesn\'t.', heroLine3: 'Gather, talk, connect.',
+          headerHours: 'Open Weekdays 11:00–23:00 / Weekends &amp; Holidays 11:30–23:00',
           heroAccess: '· 1 min walk from Koenji Station<br>· Private hire available<br>· Film shoots welcome',
           msgPull: '"A place where people gather and hearts unwind."',
           msgText1: 'YonchoMe Cafe is more than just a place to eat.',
@@ -4865,7 +5070,9 @@
           ownerTheme: '"Change to preserve."',
           ownerBody: 'Just as this place has long been loved by so many,<br>we will continue to cherish that unchanging warmth<br>while bringing new value and joy to all who visit.',
           ownerSig: 'Owner: Noriyuki Ishihara',
+          filmingToggleLabel: 'View featured works',
           filmingCta: 'For filming and location inquiries, please contact us by <a href="tel:0353771726">phone</a> or in person.',
+          larcToggleLabel: 'Read more',
           larcKicker: '— A song inspired by YonchoMe Cafe —',
           larcBody: '"The Fourth Avenue Cafe" by L\'Arc〜en〜Ciel<br>is said to be a song whose lyrics were written<br>by HYDE with our café in mind.<br>It was chosen as the ending theme<br>for the TV anime "Rurouni Kenshin."',
           bdLead: 'Wedding after-parties, graduation celebrations, birthday parties, farewell gatherings —<br>we welcome you for the moments that matter.',
@@ -4919,6 +5126,7 @@
           heroBannerPartyTitle: '包场派对', heroBannerPartySub: '20人起 / 3种套餐',
           heroBannerShootTitle: '拍摄场地租借', heroBannerShootSub: '外景・摄影拍摄 / 欢迎咨询',
           heroLine1: '在高圆寺的40年。', heroLine2: '时代在变，这里不变。', heroLine3: '相聚、交流、连接。',
+          headerHours: '营业时间　工作日 11:00-23:00／周末・节假日 11:30-23:00',
           heroAccess: '・距高圆寺站步行1分钟<br>・可整场包场<br>・欢迎拍摄取景',
           msgPull: '「让人聚集、心灵舒展的地方」',
           msgText1: 'YonchoMe Cafe不仅仅是一个用餐的地方。',
@@ -4934,7 +5142,9 @@
           ownerTheme: '「为了守护而改变」',
           ownerBody: '就像这个地方长久以来被大家所喜爱一样，<br>我们将继续珍视那份不变的"温暖"，<br>同时为大家带来新的价值与喜悦。',
           ownerSig: '代表　石原德幸',
+          filmingToggleLabel: '查看出演作品',
           filmingCta: '拍摄取景咨询请<a href="tel:0353771726">致电</a>或到店咨询。',
+          larcToggleLabel: '查看详情',
           larcKicker: '— 以YonchoMe Cafe为题材的歌曲 —',
           larcBody: 'L\'Arc〜en〜Ciel的「The Fourth Avenue Cafe」<br>据说是HYDE以本店为灵感创作歌词的一首歌。<br>被选为TV动画《浪客剑心 -明治剑客浪漫谭-》<br>的片尾曲。',
           bdLead: '婚礼二次会、毕业庆典、生日派对、欢送会等，<br>欢迎在重要日子里使用我们的场地。',
@@ -4988,6 +5198,7 @@
           heroBannerPartyTitle: '包場派對', heroBannerPartySub: '20人起 / 3種方案',
           heroBannerShootTitle: '拍攝場地租借', heroBannerShootSub: '外景・攝影拍攝 / 歡迎諮詢',
           heroLine1: '在高圓寺的40年。', heroLine2: '時代在變，這裡不變。', heroLine3: '相聚、交流、連結。',
+          headerHours: '營業時間　工作日 11:00-23:00／週末・假日 11:30-23:00',
           heroAccess: '・距高圓寺站步行1分鐘<br>・可整場包場<br>・歡迎拍攝取景',
           msgPull: '「讓人聚集、心靈舒展的地方」',
           msgText1: 'YonchoMe Cafe不僅僅是一個用餐的地方。',
@@ -5003,7 +5214,9 @@
           ownerTheme: '「為了守護而改變」',
           ownerBody: '就像這個地方長久以來被大家所喜愛一樣，<br>我們將繼續珍視那份不變的「溫暖」，<br>同時為大家帶來新的價值與喜悅。',
           ownerSig: '代表　石原德幸',
+          filmingToggleLabel: '查看出演作品',
           filmingCta: '拍攝取景諮詢請<a href="tel:0353771726">致電</a>或到店諮詢。',
+          larcToggleLabel: '查看詳情',
           larcKicker: '— 以YonchoMe Cafe為題材的歌曲 —',
           larcBody: 'L\'Arc〜en〜Ciel的「The Fourth Avenue Cafe」<br>據說是HYDE以本店為靈感創作歌詞的一首歌。<br>被選為TV動畫《浪客劍心 -明治劍客浪漫譚-》<br>的片尾曲。',
           bdLead: '婚禮二次會、畢業慶典、生日派對、歡送會等，<br>歡迎在重要日子裡使用我們的場地。',
@@ -5057,6 +5270,7 @@
           heroBannerPartyTitle: '전세 파티', heroBannerPartySub: '20명~ / 3가지 플랜',
           heroBannerShootTitle: '촬영 이용 안내', heroBannerShootSub: '로케이션・사진 촬영 / 문의 환영',
           heroLine1: '고엔지에서 40년。', heroLine2: '시대는 변해도, 이 곳은 변하지 않습니다。', heroLine3: '모이고, 이야기하고, 연결되다。',
+          headerHours: '영업시간　평일 11:00-23:00／주말・공휴일 11:30-23:00',
           heroAccess: '・고엔지역 도보 1분<br>・단체 대관 가능<br>・촬영 이용 가능',
           msgPull: '「사람이 모이고, 마음이 풀어지는 곳」',
           msgText1: 'YonchoMe Cafe는 단순히 식사를 하는 곳이 아닙니다。',
@@ -5072,7 +5286,9 @@
           ownerTheme: '「지키기 위해 변한다」',
           ownerBody: '이 장소가 오랫동안 여러분에게 사랑받아온 것처럼,<br>앞으로도 변하지 않는 \'따뜻함\'을 소중히 하면서<br>새로운 가치와 기쁨을 전달하고 싶습니다。',
           ownerSig: '대표　이시하라 노리유키',
+          filmingToggleLabel: '출연 작품 보기',
           filmingCta: '촬영・로케이션 상담은 <a href="tel:0353771726">전화</a> 또는 방문으로 받고 있습니다。',
+          larcToggleLabel: '자세히 보기',
           larcKicker: '— YonchoMe Cafe를 소재로 한 곡 —',
           larcBody: 'L\'Arc〜en〜Ciel의 「The Fourth Avenue Cafe」는<br>HYDE가 이 가게를 떠올리며 가사를 썼다고<br>알려진 곡입니다。<br>TV 애니메이션 《루로니 겐신》의<br>엔딩 테마로 사용되었습니다。',
           bdLead: '결혼식 2차, 졸업 축하, 생일 파티, 환송영회 등,<br>소중한 날의 장소로 이용해 주세요。',
@@ -5126,6 +5342,7 @@
           heroBannerPartyTitle: 'Fiesta privada', heroBannerPartySub: 'Desde 20 personas / 3 planes',
           heroBannerShootTitle: 'Rodajes y fotografía', heroBannerShootSub: 'Localizaciones y sesiones fotográficas / Consúltenos',
           heroLine1: '40 años en Koenji.', heroLine2: 'Los tiempos cambian. Este lugar, no.', heroLine3: 'Reunirse, conversar, conectar.',
+          headerHours: 'Horario　Entre semana 11:00–23:00 / Fines de semana y festivos 11:30–23:00',
           heroAccess: '· A 1 min a pie de la estación de Koenji<br>· Alquiler privado disponible<br>· Se admiten rodajes',
           msgPull: '«Un lugar donde la gente se reúne y los corazones se relajan.»',
           msgText1: 'YonchoMe Cafe es mucho más que un lugar para comer.',
@@ -5141,7 +5358,9 @@
           ownerTheme: '«Cambiar para preservar.»',
           ownerBody: 'Así como este lugar ha sido querido por muchos durante tantos años,<br>seguiremos cuidando esa calidez inalterable<br>mientras ofrecemos nuevos valores y alegrías a quienes nos visiten.',
           ownerSig: 'Propietario: Noriyuki Ishihara',
+          filmingToggleLabel: 'Ver producciones',
           filmingCta: 'Para consultas sobre rodajes y localizaciones, contáctenos por <a href="tel:0353771726">teléfono</a> o visítenos en persona.',
+          larcToggleLabel: 'Ver más',
           larcKicker: '— Una canción inspirada en YonchoMe Cafe —',
           larcBody: '"The Fourth Avenue Cafe" de L\'Arc〜en〜Ciel<br>es una canción cuya letra, se dice,<br>HYDE escribió pensando en nuestro café.<br>Fue elegida como tema de cierre<br>del anime "Rurouni Kenshin."',
           bdLead: 'Después de bodas, celebraciones de graduación, cumpleaños, despedidas…<br>le damos la bienvenida en esos momentos importantes.',
@@ -5351,6 +5570,15 @@
         if (!cards.length) return;
         let idx = 0;
 
+        cards.forEach(function(card) {
+          const toggle = card.querySelector('.location-works-toggle');
+          if (!toggle) return;
+          toggle.addEventListener('click', function() {
+            const isExpanded = card.classList.toggle('is-expanded');
+            toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+          });
+        });
+
         function updateNavPosition() {
           if (!nav || !section) return;
           var activeCard = document.querySelector('.location-card.is-mobile-active');
@@ -5407,6 +5635,17 @@
           }, { threshold: 0.1 });
           obs.observe(section);
         }
+      })();
+
+      // ── Mobile: L'Arc~en~Ciel body toggle ──
+      (function() {
+        const text = document.querySelector('.larc-text');
+        const toggle = document.querySelector('.larc-toggle');
+        if (!text || !toggle) return;
+        toggle.addEventListener('click', function() {
+          const isExpanded = text.classList.toggle('is-expanded');
+          toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        });
       })();
 
       // ── Filming location: scroll-driven card reveal (desktop only) ──
