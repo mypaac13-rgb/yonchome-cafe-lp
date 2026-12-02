@@ -1069,9 +1069,8 @@
         .filming-cat { display: none; }
 
         /* "etc." credits: collapsed by default, tap MORE to view */
-        .filming-list-extra { display: none; }
-        .filming-list-sub.is-expanded .filming-list-extra { display: inline-block; }
-        .filming-list-etc { display: none; }
+        .filming-list-sub li:not(.filming-list-more-item) { display: none; }
+        .filming-list-sub.is-expanded li:not(.filming-list-more-item) { display: inline-block; }
         .filming-list-more-item { display: inline-block; }
         .filming-list-more {
           display: inline-flex;
@@ -3878,13 +3877,13 @@
           <li>３番テーブルの客</li>
           <li>緊急取調室</li>
           <li>歪んだ波紋</li>
-          <li class="filming-list-extra">泳げニシキゴイ</li>
-          <li class="filming-list-extra">有吉ゼミ</li>
-          <li class="filming-list-extra">ごみ物語</li>
-          <li class="filming-list-etc">etc.</li>
+          <li>泳げニシキゴイ</li>
+          <li>有吉ゼミ</li>
+          <li>ごみ物語</li>
+          <li>etc.</li>
           <li class="filming-list-more-item">
             <button class="filming-list-more" type="button" aria-expanded="false">
-              <span>MORE</span>
+              <span>ロケ地 MORE</span>
               <span class="filming-list-more-icon" aria-hidden="true">&#9662;</span>
             </button>
           </li>
